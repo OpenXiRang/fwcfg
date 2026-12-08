@@ -1,0 +1,50 @@
+ip: fwcfg
+contract: { aw: 8, dw: 32 }
+base: 0x10100000
+size: 0x100
+regs:
+  - name: data
+    offset: 0x00
+    desc: firmware config data port (auto-increment on read)
+    fields:
+      - { name: val, width: 32, sw: r, hw: w }
+  - name: selector
+    offset: 0x08
+    desc: entry selector key (resets stream offset)
+    fields:
+      - { name: key, bits: "15:0", sw: rw, hw: r, swmod: true, reset: 0 }
+  - name: dma_hi
+    offset: 0x10
+    desc: DMA descriptor address upper 32 bits
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, reset: 0 }
+  - name: dma_lo
+    offset: 0x14
+    desc: DMA descriptor address lower 32 bits
+    fields:
+      - { name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 0 }
+  - name: nb_cpus
+    offset: 0x18
+    desc: configured CPU count exposed via key 0x0005
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, reset: 1 }
+  - name: ram_mb
+    offset: 0x1C
+    desc: configured RAM size in MiB exposed via key 0x0008
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, reset: 256 }
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: version
+    offset: 0xFC
+    desc: IP revision identifier
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }

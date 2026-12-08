@@ -1,0 +1,40 @@
+name: fwcfg
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: fwcfg-xirang-bsv
+  display_name: QEMU fw_cfg controller
+  summary: QEMU fw-cfg MMIO firmware configuration interface.
+  category: peripheral
+  subcategories:
+  - fwcfg
+  ip_family: fwcfg
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+params: {}
+features: {}
+test:
+  unused:
+  - dma_lo_wr
+  - selector_key_wr
+emit:
+- kind: bsv
+  package: Fwcfg
+  module: mkFwcfg
+  config_type: FwcfgCfg
+  interface: FwcfgIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
